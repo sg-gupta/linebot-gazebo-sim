@@ -2,12 +2,7 @@
 
 A Gazebo Harmonic + ROS 2 Jazzy simulation of my competition line-following robot. The controller is a C++ port of the firmware that ran on the real bot, driving a differential-drive robot that "sees" the track through a camera acting as a 5-sensor analogue IR array.
 
-<!-- DEMO: replace with your GIF or video. A GIF renders inline on GitHub; for an mp4, drag it into the README editor on github.com and paste the link it gives you. -->
 ![Simulation demo](docs/images/demo.gif)
-
-<!-- Optional: add a YouTube link instead of / next to the GIF
-[Watch the full demo](https://youtu.be/XXXXXXXX)
--->
 
 ---
 
@@ -27,12 +22,7 @@ My line follower went through two versions:
 
 V2 was runner-up in the line-following category at IIT Patna Celesta 2024. Its round-1 firmware is in [`sg-gupta/line-following-bot`](https://github.com/sg-gupta/line-following-bot) (`line_follow_pid_round1.ino`).
 
-I wanted to test and tune that controller without a physical track, so I rebuilt it in simulation. This repo keeps the firmware's decision logic, and swaps the hardware for a Gazebo robot model.
-
-<!-- PHOTO: the real bot, next to a screenshot of the sim bot -->
-| Real bot (V2) | Simulated bot |
-|---|---|
-| ![Real bot](docs/images/real-bot.jpg) | ![Sim bot](docs/images/sim-bot.png) |
+I wanted to make a small project while learning ROS and simulation concepts and  it also enables to tune the controller, see avd visualize how the PID valus effect the bot without a physical track, so I rebuilt it in simulation. This repo keeps the firmware's decision logic, and swaps the hardware for a Gazebo robot model.
 
 ---
 
@@ -50,9 +40,9 @@ I wanted to test and tune that controller without a physical track, so I rebuilt
 
 ## Features
 
-- **Custom robot model.** URDF with a body, two continuous wheel joints, a caster, and collision and inertia on every link. Driven by Gazebo's DiffDrive plugin.
+- **Custom robot model.** Simple URDF with a body, two continuous wheel joints, a caster, and collision and inertia on every link. Driven by Gazebo's DiffDrive plugin.
 - **Camera as a 5-point analogue sensor array.** A 100 x 20 px camera at 30 Hz, sampled at five evenly spaced columns, mimics the IR array.
-- **Gradient line.** The line edges fade smoothly instead of switching black to white, so the readings behave like real analogue IR. The fade width is one setting.
+- **Gradient line.** The line edges fade smoothly instead of switching black to white, this was specifically to simulate reading of a real analogue IR. The fade width is one setting.
 - **Controller ported from real firmware.** C++ ROS 2 node with the original structure:
   - both outer sensors on the line: intersection, drive straight, then continue or enter the shape condition
   - one outer sensor on the line: hard turn toward that side
